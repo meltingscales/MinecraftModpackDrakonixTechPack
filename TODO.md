@@ -9,6 +9,13 @@
   (needed for GPU/dmabuf windows). Upstream draft PR:
   https://github.com/EVV1E/waylandcraft/pull/220
 
+- Dreamshift (https://modrinth.com/mod/dreamshift) - "Slip out of reality",
+  by multision; the mod behind the Project: Dreamshift modpack
+  (https://modrinth.com/modpack/projectdreamshift). Only Fabric/Forge 1.20.1
+  builds as of 2026-11-22, but still actively updated. Waiting on a NeoForge
+  1.21.1 port. Once one exists: `packwiz modrinth add dreamshift` from
+  `pack/` (check its 2 dependencies come along), then bump the pack version.
+
 - ~~AE2 crafting terminals have no JEI "Move Items" (+) button~~ FIXED via
   **AE2 Utility** (added). It adds its own `+` "fill from ME network"
   button to ME/crafting/wireless-crafting terminals, independent of JEI's
