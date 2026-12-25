@@ -9,7 +9,18 @@ instead of a hand-dropped CurseForge zip.
 
 ## Server URL
 
-- drakonixtechpack.playit.plus:23387
+- Public (what players use): `drakonixtechpack.playit.plus:23387`
+- On the host itself: `127.0.0.1:25567`
+
+The public address is a [playit.gg](https://playit.gg) tunnel, run by the `playitd`
+agent on the host and forwarding to the local game port. The tunnel's port mapping
+lives in playit's own config/dashboard, not in this repo. To tell a server problem
+from a tunnel problem, ping both:
+
+```
+just ping                                       # local server
+just ping drakonixtechpack.playit.plus 23387    # through the tunnel
+```
 
 ## Updating your client to a new release
 
@@ -185,6 +196,32 @@ and attaches `drakonixtechpack-<version>-server.zip`/`drakonixtechpack-<version>
 to a GitHub
 Release. `just release` does the same build+publish locally (needs `gh` authenticated)
 as a fallback if CI is down.
+
+## Upgrading the live server (systemd)
+
+Run on the server host, from this repo, with the pack version you want checked out:
+
+```
+just stop                   # disconnects players; swaps mods while nothing is running
+sudo systemctl start minecraftserverbackup-drakonixtechpack.service   # world + config backup
+just list-backups           # confirm a fresh, non-empty tarball before continuing
+just deploy                 # rebuild, rsync to /srv/minecraft/drakonixtechpack, reload systemd
+just start
+just logs                   # wait for "Done (...)! For help", then Ctrl+C
+just ping                   # confirm the port answers
+```
+
+Needs `just setup-backups` to have been run once. Stopping first also skips the
+backup script's 5-minute player countdown.
+
+`just deploy` alone doesn't restart anything. It also installs the NeoForge version
+pinned in `pack/pack.toml`, so a loader bump needs no extra server step, but every
+player must then update their client too.
+
+**Rolling back:** check out the previous tag, `just stop`, `just deploy`, then
+`just restore-world <backup.tar.gz>` and `just start`. Restore the world as well as
+the mods: loading a newer world without a mod it used deletes that mod's blocks and
+items.
 
 ## One-command update (operator)
 

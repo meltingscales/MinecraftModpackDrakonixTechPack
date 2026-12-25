@@ -149,6 +149,11 @@ hash = "0194091946d249681e33dd32a927122e844d4093c2f14165f2f99f92e028af11"
 metafile = true
 
 [[files]]
+file = "mods/celestech.pw.toml"
+hash = "b531d063894ed8a201e97af2ec7e9733869eb6c08adeb1f4bb56b0bf42c0c110"
+metafile = true
+
+[[files]]
 file = "mods/cgs.pw.toml"
 hash = "dae8f38fa94bb1ce2108bf60fcce95eed3b5e9a3deb6759093a217e9b192f5ac"
 metafile = true
