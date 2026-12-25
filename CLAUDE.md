@@ -23,7 +23,8 @@ start. These need sudo and disconnect players, so only run them when asked.
   against `pack/pack.toml`. packwiz doesn't check this.
 - `just packwiz-export` builds everything, and deletes the existing `build/` first.
 - An export only proves downloads work. Boot-test a copy of `build/server` outside the
-  repo, on a different port, with Java 21.
+  repo, on a different port, with Java 21. A boot test never exercises player login, so
+  after a NeoForge bump also join with a real client before releasing.
 
 ## Releasing
 
